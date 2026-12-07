@@ -48,7 +48,7 @@
     <main id="main">
       <section id="overview" role="tabpanel" aria-labelledby="tab-overview">
         <div class="wrap hero">
-          <p class="kicker">Three contributions to Actual AI's plugin and CLI</p>
+          <p class="kicker">Three merged contributions to Actual AI's plugin and CLI</p>
           <h1>One agent turn, three fixes</h1>
           <p class="lede">
             Three contributions that improve architectural checks and reduce unnecessary interruptions in autonomous
@@ -65,7 +65,7 @@
             <button role="tab" id="pick-k1" aria-controls="demo-k1" aria-selected="true">
               <span class="step">01 · Changes collected</span>
               <span class="name">New repository checks</span>
-              <span class="repo">actual-cli #1075 · <span class="pr-state open">open</span></span>
+              <span class="repo">actual-cli #1075 · <span class="pr-state merged">merged</span></span>
             </button>
             <button role="tab" id="pick-k4" aria-controls="demo-k4" aria-selected="false" tabindex="-1">
               <span class="step">02 · Rules checked</span>
@@ -92,8 +92,8 @@
               <div class="pr-box">
                 <a class="pr" href="https://github.com/actual-software/actual-cli/pull/1075">actual-cli #1075 ↗</a>
                 <p class="status">
-                  <span class="pr-state open">Open</span> · landing via
-                  <a href="https://github.com/actual-software/actual-cli/pull/1080">#1080</a>
+                  <span class="pr-state merged">Merged</span> via
+                  <a href="https://github.com/actual-software/actual-cli/pull/1080">#1080</a> · not released yet
                 </p>
               </div>
             </header>
@@ -148,6 +148,7 @@
                     href="https://github.com/actual-software/actual-cli/commit/e09c106677120819ee21ec4046e2f7265212f474"
                     ><code>e09c106</code></a
                   >
+                  · not released yet
                 </p>
               </div>
             </header>
@@ -261,6 +262,16 @@
                   Before the first commit, files already in the folder count as the turn's work. A block reports the
                   problem and the agent continues. Nothing is undone.
                 </dd>
+                <dt>Follow-up by Actual</dt>
+                <dd>
+                  While landing it in <a href="https://github.com/actual-software/actual-cli/pull/1080">#1080</a>,
+                  Actual found two cases where this fix judged code the turn did not write: a turn that pulls an
+                  existing project into the new repository, and a turn that runs <code>git checkout --orphan</code> in a
+                  repository with history. In both, the fix compared against the empty tree. Actual added two commits of
+                  their own: after a fetch the check compares against <code>HEAD</code>, and on a new orphan branch it
+                  compares against the commit the branch was made from. They documented the gaps that remain, each no
+                  worse than before. For example, a turn's commits go unjudged when the same turn also fetches.
+                </dd>
               </dl>
             </section>
 
@@ -345,11 +356,11 @@
             <section>
               <h3>Status</h3>
               <p>
-                Rule changes merged on 7 December 2026 via
+                All three were merged on 7 December 2026, each with my authorship kept. Rule changes merged via
                 <a href="https://github.com/actual-software/actual-cli/pull/1078">#1078</a> as
                 <a href="https://github.com/actual-software/actual-cli/commit/e09c106677120819ee21ec4046e2f7265212f474"
                   ><code>e09c106</code></a
-                >, authorship kept. Permission handling merged on 7 December 2026 via
+                >. Permission handling merged via
                 <a href="https://github.com/actual-software/actual-plugin/pull/121">#121</a> as
                 <a
                   href="https://github.com/actual-software/actual-plugin/commit/30e3d77c1317a922e199d0577bd322d9782ae50a"
@@ -363,12 +374,18 @@
                 <a
                   href="https://github.com/actual-software/actual-plugin/commit/7fb0d5386d8ffc89e08ff1b9aadfe6b4d89831ca"
                   ><code>7fb0d53</code></a
-                >, authorship kept, and was released in plugin
+                >, and was released in plugin
                 <a href="https://github.com/actual-software/actual-plugin/releases/tag/v3.6.1">v3.6.1</a>. New
-                repository checks is landing via
-                <a href="https://github.com/actual-software/actual-cli/pull/1080">#1080</a>, which carries both of its
-                commits with authorship kept and adds two follow-up fixes by Actual, for history that a fetch brings in
-                and for orphan branches.
+                repository checks merged via
+                <a href="https://github.com/actual-software/actual-cli/pull/1080">#1080</a> as
+                <a href="https://github.com/actual-software/actual-cli/commit/79cfef6923c30d5b8361722e75f5704a66bac289"
+                  ><code>79cfef6</code></a
+                >
+                and
+                <a href="https://github.com/actual-software/actual-cli/commit/ae4fd5c148c7f659829c3f481aee0a50ffc6d8bc"
+                  ><code>ae4fd5c</code></a
+                >, followed by Actual's two follow-up fixes. The two CLI fixes are on <code>main</code> and not released
+                yet.
               </p>
             </section>
           </div>
