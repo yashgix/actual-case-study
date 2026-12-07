@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One agent turn, three fixes</title>
+    <meta
+      name="description"
+      content="Three fixes to Actual AI's plugin and CLI, shown as interactive before and after demos."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      const saved = localStorage.getItem("theme");
+      if (saved) document.documentElement.dataset.theme = saved;
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script type="module" src="assets/app.js"></script>
+  </head>
+  <body>
+    <a class="skiplink" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <span class="brand">Yash Gupta <small>Case study · Actual AI</small></span>
+        <nav class="tabs" role="tablist" aria-label="Page">
+          <button role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</button>
+          <button role="tab" id="tab-details" aria-controls="details" aria-selected="false" tabindex="-1">
+            Technical details
+          </button>
+        </nav>
+        <button class="theme" type="button" aria-label="Switch theme" title="Switch theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="wrap hero">
+          <p class="kicker">Three pull requests to Actual AI's plugin and CLI</p>
+          <h1>One agent turn, three fixes</h1>
+          <p class="lede">
+            I ran Actual in real Claude Code and Codex sessions and fixed three gaps in one agent turn. Pick a fix and
+            compare the original with the fix.
+          </p>
+        </div>
+
+        <div class="wrap">
+          <div class="turn" role="tablist" aria-label="The three fixes, in the order a turn reaches them">
+            <div class="turn-line" aria-hidden="true">
+              <span class="end">Turn starts</span><span class="rail"><i class="cursor"></i></span
+              ><span class="end">Turn ends</span>
+            </div>
+            <button role="tab" id="pick-k1" aria-controls="demo-k1" aria-selected="true">
+              <span class="step">01 · Changes collected</span>
+              <span class="name">New repository checks</span>
+              <span class="repo">actual-cli #1075</span>
+            </button>
+            <button role="tab" id="pick-k4" aria-controls="demo-k4" aria-selected="false" tabindex="-1">
+              <span class="step">02 · Rules checked</span>
+              <span class="name">Rule changes</span>
+              <span class="repo">actual-cli #1076</span>
+            </button>
+            <button role="tab" id="pick-p1" aria-controls="demo-p1" aria-selected="false" tabindex="-1">
+              <span class="step">03 · Agent reports its ADRs</span>
+              <span class="name">Permission handling</span>
+              <span class="repo">actual-plugin #119</span>
+            </button>
+          </div>
+
+          <!-- 01 New repository checks -->
+          <article class="demo" id="demo-k1" role="tabpanel" aria-labelledby="pick-k1">
+            <header class="demo-head">
+              <div>
+                <h2>New repository checks</h2>
+                <p class="what">
+                  Before a repository's first commit, the end-of-turn check had nothing to compare against, so the
+                  agent's work went unchecked. The fix compares against Git's empty tree.
+                </p>
+              </div>
+              <a class="pr" href="https://github.com/actual-software/actual-cli/pull/1075">actual-cli #1075 ↗</a>
+            </header>
+            <form class="controls" aria-label="Scenario">
+              <fieldset>
+                <legend>The agent's change</legend>
+                <div class="seg">
+                  <label><input type="radio" name="k1-change" value="violating" checked />Breaks a rule</label>
+                  <label><input type="radio" name="k1-change" value="compliant" />Follows the rules</label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>First commit in the turn</legend>
+                <div class="seg">
+                  <label><input type="radio" name="k1-commit" value="no" checked />No</label>
+                  <label><input type="radio" name="k1-commit" value="yes" />Yes</label>
+                </div>
+              </fieldset>
+              <button class="replay" type="button">Replay</button>
+            </form>
+            <div class="viz" data-viz="k1"></div>
+            <p class="foot">
+              <span class="sim">Simulation of verified behavior</span> Matches 13 before and after scenarios on the real
+              CLI and plugin hooks with a stand-in judge, and live Claude Code sessions.
+            </p>
+          </article>
+
+          <!-- 02 Rule changes -->
+          <article class="demo" id="demo-k4" role="tabpanel" aria-labelledby="pick-k4" hidden>
+            <header class="demo-head">
+              <div>
+                <h2>Rule changes</h2>
+                <p class="what">
+                  A rule that passed once stayed cleared for the session, even after the rule changed. Now only the
+                  changed rule is checked again, and the others keep their pass.
+                </p>
+              </div>
+              <a class="pr" href="https://github.com/actual-software/actual-cli/pull/1076">actual-cli #1076 ↗</a>
+            </header>
+            <form class="controls" aria-label="Scenario">
+              <fieldset>
+                <legend>After turn 1, change rule 1's</legend>
+                <div class="seg">
+                  <label><input type="radio" name="k4-change" value="wording" checked />Wording</label>
+                  <label><input type="radio" name="k4-change" value="level" />Level</label>
+                  <label><input type="radio" name="k4-change" value="files" />Governed files</label>
+                  <label><input type="radio" name="k4-change" value="none" />Nothing</label>
+                </div>
+              </fieldset>
+              <button class="replay" type="button">Replay</button>
+            </form>
+            <div class="viz" data-viz="k4"></div>
+            <p class="foot">
+              <span class="sim">Simulation of verified behavior</span> The live run above is a recorded Claude Code
+              session with the real judge.
+            </p>
+          </article>
+
+          <!-- 03 Permission handling -->
+          <article class="demo" id="demo-p1" role="tabpanel" aria-labelledby="pick-p1" hidden>
+            <header class="demo-head">
+              <div>
+                <h2>Permission handling</h2>
+                <p class="what">
+                  At the end of a turn the agent reports which ADRs shaped its work. When the repository path needed
+                  quotes, the plugin did not approve that report.
+                </p>
+              </div>
+              <a class="pr" href="https://github.com/actual-software/actual-plugin/pull/119">actual-plugin #119 ↗</a>
+            </header>
+            <form class="controls" aria-label="Scenario">
+              <fieldset>
+                <legend>Repository path</legend>
+                <div class="seg">
+                  <label><input type="radio" name="p1-path" value="space" checked />With a space</label>
+                  <label><input type="radio" name="p1-path" value="accented" />Accented</label>
+                  <label><input type="radio" name="p1-path" value="ordinary" />Ordinary</label>
+                  <label><input type="radio" name="p1-path" value="quote" />With a quote</label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Claude Code session</legend>
+                <div class="seg">
+                  <label><input type="radio" name="p1-mode" value="interactive" checked />Interactive</label>
+                  <label><input type="radio" name="p1-mode" value="headless" />Headless</label>
+                </div>
+              </fieldset>
+              <button class="replay" type="button">Replay</button>
+            </form>
+            <div class="viz" data-viz="p1"></div>
+            <p class="foot">
+              <span class="sim">Simulation of verified behavior</span> Each path's decision matches the real hooks. Live
+              Claude Code sessions showed the prompt and the denial before the fix, and a recorded answer after.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="details" role="tabpanel" aria-labelledby="tab-details" hidden>
+        <div class="wrap narrow">
+          <h2 class="dh">How each fix works and how it was checked</h2>
+          <p class="legend">
+            <span class="kind det">Deterministic</span> tests and before and after runs with a stand-in judge.
+            <span class="kind live">Live</span> real Claude Code or Codex sessions with a real model.
+          </p>
+
+          <div class="cards">
+            <section class="card">
+              <h3>New repository checks <a href="https://github.com/actual-software/actual-cli/pull/1075">#1075</a></h3>
+              <dl>
+                <dt>Cause</dt>
+                <dd>
+                  The check diffs the working tree against the commit recorded when the turn starts. With no commit,
+                  <code>git read-tree HEAD</code> fails. If the agent makes the first commit, the check compares against
+                  that commit and finds nothing.
+                </dd>
+                <dt>Fix</dt>
+                <dd>
+                  With no commit yet, the check's temporary index starts empty and the turn records Git's empty tree as
+                  its base. The real index, refs and config are not touched.
+                </dd>
+                <dt>Evidence</dt>
+                <dd>
+                  <span class="kind det">Deterministic</span> 13 scenarios: the original made 0 judge calls in every new
+                  repository case, the fix judged each one. Actual's library tests on Linux: 5,608 on main, 5,616 with
+                  the fix, no failures. <span class="kind live">Live</span> Claude Code: unchecked before, blocked or
+                  passed after. Unattended <code>codex exec</code> received the block.
+                </dd>
+                <dt>Limits</dt>
+                <dd>
+                  Before the first commit, files already in the folder count as the turn's work. A block reports the
+                  problem and the agent continues. Nothing is undone.
+                </dd>
+              </dl>
+            </section>
+
+            <section class="card">
+              <h3>Rule changes <a href="https://github.com/actual-software/actual-cli/pull/1076">#1076</a></h3>
+              <dl>
+                <dt>Cause</dt>
+                <dd>
+                  A pass was stored against the diff alone. A rule changed by a refresh, a pull or an edit kept its old
+                  pass while the diff stayed the same.
+                </dd>
+                <dt>Fix</dt>
+                <dd>
+                  The pass also stores what the judge was asked: the rule's level, statement and the changed files it
+                  governs. A rule goes back to the judge only when one of these changed.
+                </dd>
+                <dt>Why</dt>
+                <dd>
+                  Hashing whole rule files would recheck unchanged rules after unrelated edits. Clearing passes on
+                  refresh would miss pulls and direct edits.
+                </dd>
+                <dt>Evidence</dt>
+                <dd>
+                  <span class="kind det">Deterministic</span> Tests that fail on main for each changed field. Linux
+                  library tests: 5,614 with the fix, 5,622 with both CLI fixes. <span class="kind live">Live</span> The
+                  three-turn Claude Code run in the demo. The same turns in <code>codex exec</code> gave the same calls
+                  and blocks.
+                </dd>
+                <dt>Limits</dt>
+                <dd>
+                  After an upgrade, rules cleared by an older CLI are checked once more. The plan check is covered by
+                  tests, not a live run.
+                </dd>
+              </dl>
+            </section>
+
+            <section class="card">
+              <h3>Permission handling <a href="https://github.com/actual-software/actual-plugin/pull/119">#119</a></h3>
+              <dl>
+                <dt>Cause</dt>
+                <dd>
+                  The hook that approves the agent's ADR report accepted only unquoted words. The CLI puts single quotes
+                  around a path with a space or a character such as é.
+                </dd>
+                <dt>Fix</dt>
+                <dd>
+                  The hook reads the command left to right and accepts one quoted path after
+                  <code>--repo</code> or <code>--rules-dir</code>. Then it runs the same checks as before.
+                </dd>
+                <dt>Evidence</dt>
+                <dd>
+                  <span class="kind det">Deterministic</span> Hook tests: 719 on main, 750 with the fix. The 10 new
+                  approval cases fail on the old hook. Bash and Zsh compared on about 32,000 generated commands.
+                  <span class="kind live">Live</span> Claude Code in a folder with a space: a prompt or a denial before,
+                  a recorded answer after.
+                </dd>
+                <dt>Limits</dt>
+                <dd>
+                  A path containing <code>'</code>, <code>"</code> or <code>\</code> still asks, as before. Codex does
+                  not run this hook yet.
+                </dd>
+              </dl>
+            </section>
+          </div>
+
+          <div class="notes">
+            <section>
+              <h3>A choice I did not build</h3>
+              <p>
+                Two agents in one checkout share one end-of-turn check, so one can be blocked for the other's file. With
+                one Git worktree per agent, the checks stayed separate in all nine scenarios I ran. Claude Code and
+                Codex already support worktrees, so I chose that over a system that tracks who wrote what.
+              </p>
+            </section>
+            <section>
+              <h3>Platforms</h3>
+              <p>
+                macOS and Linux. Live sessions ran on macOS, Linux runs were test suites. The CLI does not support
+                Windows.
+              </p>
+            </section>
+            <section>
+              <h3>Status</h3>
+              <p>Submitted on 6 December 2026. All three are open and waiting for maintainer review.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <span>Independent work by Yash Gupta. Not affiliated with Actual AI.</span>
+        <span class="links">
+          <a href="https://github.com/yashgix">GitHub</a>
+          <a href="https://www.linkedin.com/in/yash-guptaix/">LinkedIn</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
