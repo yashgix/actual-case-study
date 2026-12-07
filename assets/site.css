@@ -6,7 +6,7 @@
   --line2: #393d42;
   --ink: #ecedee;
   --muted: #a3a8ae;
-  --faint: #70767c;
+  --faint: #868c93;
   --ok: #4cc38a;
   --wait: #e3b25a;
   --bad: #f27b6e;
@@ -31,7 +31,7 @@
     --line2: #c8c4b9;
     --ink: #18191b;
     --muted: #51565d;
-    --faint: #80858b;
+    --faint: #6b7076;
     --ok: #1b7f51;
     --wait: #8f6200;
     --bad: #bb3a30;
@@ -51,7 +51,7 @@
   --line2: #c8c4b9;
   --ink: #18191b;
   --muted: #51565d;
-  --faint: #80858b;
+  --faint: #6b7076;
   --ok: #1b7f51;
   --wait: #8f6200;
   --bad: #bb3a30;
@@ -103,6 +103,13 @@ p {
 }
 .narrow {
   max-width: 60rem;
+}
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .skiplink {
   position: absolute;
@@ -921,6 +928,9 @@ dt {
 dd {
   margin: 0.3rem 0 0;
 }
+dd code {
+  white-space: nowrap;
+}
 .notes {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
@@ -1010,9 +1020,11 @@ footer .links {
     flex-direction: column;
   }
   .lanes.cols,
-  .tally,
   .pair {
     grid-template-columns: 1fr;
+  }
+  .tally .lane {
+    padding: 0.7rem;
   }
   .git li {
     font-size: 0.68rem;

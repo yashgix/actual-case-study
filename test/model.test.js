@@ -31,6 +31,7 @@ test("P1 original stops at the quoted path, the fix reads it as one word", () =>
   assert.equal(original.at(-1).state, "skip");
   assert.ok(fixed.every((w) => w.state === "ok"));
   assert.ok(p1Read("fixed", P1_PATHS.quote).guard);
+  assert.equal(p1Read("fixed", '/Users/dev/say "hi"').decision, "none");
 });
 
 test("K1 original never checks a new repository, the fix does", () => {
@@ -57,11 +58,11 @@ test("K4 judges only the changed rule again, and nothing when nothing changed", 
     assert.equal(fixed.modelCalls, 1);
     const original = k4Check("original", change);
     assert.equal(original.rulesSent, 0);
-    assert.ok(original.stale);
+    assert.ok(original.rows[0].changed && original.rows[0].action === "reuse");
   }
   for (const lane of ["original", "fixed"]) {
     const none = k4Check(lane, "none");
     assert.equal(none.modelCalls, 0);
-    assert.equal(none.stale, false);
+    assert.ok(none.rows.every((r) => r.action === "reuse"));
   }
 });

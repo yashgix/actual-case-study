@@ -15,7 +15,7 @@ export function cliQuote(word) {
   return PLAIN.test(word) ? word : `'${word.replaceAll("'", "'\\''")}'`;
 }
 
-export function reportUseWords(path) {
+function reportUseWords(path) {
   return [
     "actual",
     "rules",
@@ -33,7 +33,8 @@ export function reportUseWords(path) {
 // lane: "original" (plugin 3.6.0) or "fixed" (3.6.1). Returns how the hook reads each word and its decision.
 export function p1Read(lane, path) {
   const words = reportUseWords(path);
-  if (words.some((w) => w.includes("\\"))) {
+  // A backslash or double quote reaches the hook JSON-escaped, and the hook refuses any backslash before reading.
+  if (words.some((w) => /[\\"]/.test(w))) {
     return { guard: true, words: words.map((text) => ({ text, state: "skip" })), decision: "none" };
   }
   let stopped = false;
@@ -59,7 +60,7 @@ export function k1Check(lane, change, commit) {
     return {
       base: commit ? "the new commit" : "none",
       collected: [],
-      message: commit ? "found no diff to check" : "could not read the diff: git read-tree HEAD failed",
+      message: commit ? "found no diff to check" : "could not read the working-tree diff: git read-tree HEAD failed",
       modelCalls: 0,
       result: "unchecked",
     };
@@ -94,7 +95,7 @@ export const K4_RULES = [
   },
 ];
 
-export const K4_TURN1_FILES = ["src/repo/db.ts", "src/repo/orders.ts"];
+const K4_TURN1_FILES = ["src/repo/db.ts", "src/repo/orders.ts"];
 
 // What changes in the first rule. Wording is the change used in the recorded live run.
 export const K4_CHANGES = {
@@ -123,13 +124,12 @@ export function k4Check(lane, changeKey) {
   const rows = K4_RULES.map((rule, i) => {
     const now = change && i === 0 ? { ...rule, [change.field]: change.to } : rule;
     const reused = clearanceKey(lane, rule) === clearanceKey(lane, now);
-    return { id: rule.id, changed: now !== rule, action: reused ? "reuse" : "judge" };
+    return { changed: now !== rule, action: reused ? "reuse" : "judge" };
   });
   const rulesSent = rows.filter((r) => r.action === "judge").length;
   return {
     rows,
     rulesSent,
     modelCalls: rulesSent > 0 ? 1 : 0,
-    stale: rows.some((r) => r.changed && r.action === "reuse"),
   };
 }

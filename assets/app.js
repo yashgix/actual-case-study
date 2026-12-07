@@ -18,9 +18,10 @@ function play(viz, steps) {
 
 const show = (el) => el && el.classList.add("in");
 
-function result(kind, icon, text, reply) {
-  const r = reply ? `<span class="reply">${esc(reply)}</span>` : "";
-  return `<div class="result rv r-${kind}" role="status"><span class="ico" aria-hidden="true">${icon}</span><span>${text}${r}</span></div>`;
+// reply: the real message, one string per line.
+function result(kind, icon, text, ...reply) {
+  const r = reply.map((line) => `<span class="reply">${esc(line)}</span>`).join("");
+  return `<div class="result rv r-${kind}"><span class="ico" aria-hidden="true">${icon}</span><span>${text}${r}</span></div>`;
 }
 
 /* 03 Permission handling */
@@ -28,8 +29,7 @@ function result(kind, icon, text, reply) {
 const P1_LANES = { original: ["Original", "plugin 3.6.0"], fixed: ["With the fix", "plugin 3.6.1"] };
 const P1_CHECKS = ["Session id is this session's", "Path is this session's repository", "Repository has rules"];
 
-function p1Result(decision, mode, unchanged) {
-  const before = unchanged ? " As before." : "";
+function p1Result(decision, mode, before) {
   if (decision === "allow") {
     return result("ok", "✓", "<b>Approved</b> without a prompt.", "Recorded that no ADR shaped this turn's change.");
   }
@@ -38,7 +38,8 @@ function p1Result(decision, mode, unchanged) {
       "wait",
       "?",
       `<b>No decision.</b> Claude Code asks you to approve the report.${before}`,
-      "This command requires approval. Do you want to proceed?",
+      "This command requires approval",
+      "Do you want to proceed?",
     );
   }
   return result(
@@ -58,12 +59,12 @@ function renderP1(viz, form) {
     .map(
       (r) => `<div class="lane" data-lane="${r.lane}">
         <div class="lane-h">${P1_LANES[r.lane][0]} <small>${P1_LANES[r.lane][1]}</small></div>
-        ${r.guard ? `<p class="guard rv">The quote is written as <code>'\\''</code>. A backslash is refused before any reading.</p>` : ""}
+        ${r.guard ? `<p class="guard rv">The CLI writes the quote as <code>'\\''</code>. The hook refuses a backslash before reading.</p>` : ""}
         <div class="words${r.words.some((w) => w.state === "stop" || w.quoted) ? " has-tip" : ""}">${r.words
           .map((w) => `<span class="w">${esc(w.text)}</span>`)
           .join("")}</div>
         <ul class="checks">${P1_CHECKS.map((c) => `<li>${c}</li>`).join("")}</ul>
-        ${p1Result(r.decision, mode, unchanged)}
+        ${p1Result(r.decision, mode, unchanged && r.lane === "fixed" ? " As before." : "")}
       </div>`,
     )
     .join("")}</div>`;
@@ -96,33 +97,35 @@ function renderP1(viz, form) {
 
 /* 01 New repository checks */
 
+const calls = (n) => `${n} model call${n === 1 ? "" : "s"}`;
+
 function k1Lane(lane, check, commit) {
   const isFixed = lane === "fixed";
-  const baseLabel = isFixed ? "empty tree" : "nothing recorded";
   const outcome = isFixed
     ? check.result === "block"
       ? result(
           "bad",
           "✕",
-          `<b>Blocked.</b> The agent is told which decision it broke and continues the turn.${commit ? " The commit stays." : ""} First check: 1 model call.`,
+          `<b>Blocked.</b> The agent is told which decision it broke and continues the turn.${commit ? " The commit stays." : ""} First check: ${calls(check.modelCalls)}.`,
           `Your changes break an architecture decision: "${check.message}"`,
         )
-      : result("ok", "✓", "<b>Passes.</b> First check: 1 model call.")
+      : result("ok", "✓", `<b>Passes.</b> First check: ${calls(check.modelCalls)}.`)
     : result(
         "off",
         "◌",
-        "<b>Not checked.</b> 0 model calls. The turn ends as if nothing happened.",
+        `<b>Not checked.</b> ${calls(check.modelCalls)}. The turn ends as if nothing happened.`,
         `impl-check ${check.message}`,
       );
   return `<div class="lane" data-lane="${lane}">
     <div class="lane-h">${isFixed ? "With the fix" : "Original"} <small>${isFixed ? "#1075" : "0.20.1"}</small></div>
-    <div class="rowk"><span>Compare with</span><span class="base rv ${isFixed ? "tree" : ""}"><i></i><b>${baseLabel}</b></span></div>
+    <div class="rowk"><span>Compare with</span><span class="base rv ${isFixed ? "tree" : ""}" data-end="${check.base}"><i></i><b>${isFixed ? check.base : "nothing recorded"}</b></span></div>
     <div class="rowk"><span>Changes found</span><span class="bucket">${
       isFixed
         ? check.collected
-            .map(
-              (f, i) =>
-                `<span class="file${i ? " old" : ""}" title="${i ? "Already in the folder before the first commit" : ""}">${f}</span>`,
+            .map((f, i) =>
+              i
+                ? `<span class="file old" title="Already in the folder before the first commit">${f}</span>`
+                : `<span class="file">${f}</span>`,
             )
             .join("")
         : `<span class="note rv">${commit ? "none: the new commit matches the files" : "none: the diff cannot be read"}</span>`
@@ -137,7 +140,7 @@ function renderK1(viz, form) {
   const file = K1_FILES[change];
   const events = [
     ["<code>git init</code>", "no commit yet"],
-    ["Turn starts", "base recorded"],
+    ["Turn starts", "prompt sent"],
     [`<code>${file.path}</code>`, file.does],
     ["<code>git commit</code>", commit ? "the first commit" : "skipped"],
     ["Turn ends", "changes checked"],
@@ -160,7 +163,7 @@ function renderK1(viz, form) {
       () => {
         const base = $(".base", lanes[0]);
         base.classList.add("commit");
-        $("b", base).textContent = "the new commit";
+        $("b", base).textContent = base.dataset.end;
       },
     ]);
   }
@@ -240,10 +243,29 @@ function renderK4(viz, form) {
 
 const RENDER = { k1: renderK1, k4: renderK4, p1: renderP1 };
 
+// One persistent live region per demo, so screen readers hear each outcome once it is shown.
+function spoken(el) {
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const parts = [];
+  while (walk.nextNode()) {
+    if (!walk.currentNode.parentElement.closest("[aria-hidden]")) parts.push(walk.currentNode.textContent.trim());
+  }
+  return parts.filter(Boolean).join(" ");
+}
+
+function announce(demo) {
+  const lanes = $$(".lane", $(".viz", demo)).filter((l) => $(".result, .pair", l));
+  $(".live", demo).textContent = lanes
+    .map((l) => `${$(".lane-h", l).firstChild.textContent.trim()}: ${spoken($(".result, .pair", l))}`)
+    .join(" ");
+}
+
 function run(id) {
   const demo = $(`#demo-${id}`);
   const viz = $(".viz", demo);
-  play(viz, RENDER[id](viz, $("form", demo)));
+  const steps = RENDER[id](viz, $("form", demo));
+  steps.push([0, () => announce(demo)]);
+  play(viz, steps);
 }
 
 function selectTab(tabs, tab) {
@@ -273,6 +295,7 @@ function tablist(list, onSelect) {
 
 const pageTabs = tablist($(".tabs"), (tab) => {
   selectTab(pageTabs, tab);
+  if (tab.id === "tab-overview") moveCursor($('.turn [aria-selected="true"]'));
   history.replaceState(null, "", tab.id === "tab-details" ? "#details" : location.pathname);
 });
 if (location.hash === "#details") selectTab(pageTabs, $("#tab-details"));
