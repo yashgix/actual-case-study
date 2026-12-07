@@ -295,6 +295,7 @@ function tablist(list, onSelect) {
 
 const pageTabs = tablist($(".tabs"), (tab) => {
   selectTab(pageTabs, tab);
+  scrollTo(0, 0);
   if (tab.id === "tab-overview") moveCursor($('.turn [aria-selected="true"]'));
   history.replaceState(null, "", tab.id === "tab-details" ? "#details" : location.pathname);
 });
