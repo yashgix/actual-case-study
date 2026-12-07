@@ -405,7 +405,7 @@ legend {
   color: var(--ink);
   border-color: var(--ink);
 }
-.narrow {
+.steps-toggle {
   display: none;
 }
 .foot {
@@ -1011,7 +1011,7 @@ footer .links {
   }
 }
 @media (max-width: 40rem) {
-  .narrow {
+  .steps-toggle {
     display: block;
   }
   .demo[data-focus="fixed"] .lane[data-lane="original"] > :not(.lane-h, .result),
