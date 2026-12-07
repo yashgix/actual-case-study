@@ -308,6 +308,28 @@ h1 {
 .pr:hover {
   border-color: var(--ink);
 }
+.pr-box {
+  flex: none;
+  display: grid;
+  justify-items: end;
+  gap: 0.4rem;
+}
+.status {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.status a {
+  color: inherit;
+}
+.st {
+  font-weight: 600;
+}
+.st.merged {
+  color: var(--ok);
+}
+.st.accepted {
+  color: var(--act);
+}
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -1020,20 +1042,16 @@ footer .links {
     display: none;
   }
   .turn button {
-    grid-template-columns: 1fr auto;
     padding: 0.6rem 0.75rem;
-  }
-  .turn .step {
-    grid-column: 1 / -1;
-  }
-  .turn .repo {
-    align-self: center;
   }
   .demo {
     padding: 1.1rem 0.9rem 0.9rem;
   }
   .demo-head {
     flex-direction: column;
+  }
+  .pr-box {
+    justify-items: start;
   }
   .lanes.cols,
   .pair {

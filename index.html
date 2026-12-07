@@ -48,7 +48,7 @@
     <main id="main">
       <section id="overview" role="tabpanel" aria-labelledby="tab-overview">
         <div class="wrap hero">
-          <p class="kicker">Three open pull requests to Actual AI's plugin and CLI</p>
+          <p class="kicker">Three contributions to Actual AI's plugin and CLI</p>
           <h1>One agent turn, three fixes</h1>
           <p class="lede">
             Three contributions that improve architectural checks and reduce unnecessary interruptions in autonomous
@@ -65,17 +65,17 @@
             <button role="tab" id="pick-k1" aria-controls="demo-k1" aria-selected="true">
               <span class="step">01 · Changes collected</span>
               <span class="name">New repository checks</span>
-              <span class="repo">actual-cli #1075</span>
+              <span class="repo">actual-cli #1075 · open</span>
             </button>
             <button role="tab" id="pick-k4" aria-controls="demo-k4" aria-selected="false" tabindex="-1">
               <span class="step">02 · Rules checked</span>
               <span class="name">Rule changes</span>
-              <span class="repo">actual-cli #1076</span>
+              <span class="repo">actual-cli #1076 · merged</span>
             </button>
             <button role="tab" id="pick-p1" aria-controls="demo-p1" aria-selected="false" tabindex="-1">
               <span class="step">03 · Agent reports its ADRs</span>
               <span class="name">Permission handling</span>
-              <span class="repo">actual-plugin #119</span>
+              <span class="repo">actual-plugin #119 · accepted</span>
             </button>
           </div>
 
@@ -89,7 +89,10 @@
                   agent's work went unchecked. The fix compares against Git's empty tree.
                 </p>
               </div>
-              <a class="pr" href="https://github.com/actual-software/actual-cli/pull/1075">actual-cli #1075 ↗</a>
+              <div class="pr-box">
+                <a class="pr" href="https://github.com/actual-software/actual-cli/pull/1075">actual-cli #1075 ↗</a>
+                <p class="status"><span class="st open">Open</span> · awaiting maintainer follow-up</p>
+              </div>
             </header>
             <form class="controls" aria-label="Scenario">
               <fieldset>
@@ -133,7 +136,17 @@
                   changed rule is checked again, and the others keep their pass.
                 </p>
               </div>
-              <a class="pr" href="https://github.com/actual-software/actual-cli/pull/1076">actual-cli #1076 ↗</a>
+              <div class="pr-box">
+                <a class="pr" href="https://github.com/actual-software/actual-cli/pull/1076">actual-cli #1076 ↗</a>
+                <p class="status">
+                  <span class="st merged">Merged</span> via
+                  <a href="https://github.com/actual-software/actual-cli/pull/1078">#1078</a> as
+                  <a
+                    href="https://github.com/actual-software/actual-cli/commit/e09c106677120819ee21ec4046e2f7265212f474"
+                    ><code>e09c106</code></a
+                  >
+                </p>
+              </div>
             </header>
             <form class="controls" aria-label="Scenario">
               <fieldset>
@@ -165,7 +178,13 @@
                   quotes, the plugin did not approve that report.
                 </p>
               </div>
-              <a class="pr" href="https://github.com/actual-software/actual-plugin/pull/119">actual-plugin #119 ↗</a>
+              <div class="pr-box">
+                <a class="pr" href="https://github.com/actual-software/actual-plugin/pull/119">actual-plugin #119 ↗</a>
+                <p class="status">
+                  <span class="st accepted">Accepted</span> · landing via
+                  <a href="https://github.com/actual-software/actual-plugin/pull/121">#121</a>
+                </p>
+              </div>
             </header>
             <form class="controls" aria-label="Scenario">
               <fieldset>
@@ -321,7 +340,15 @@
             </section>
             <section>
               <h3>Status</h3>
-              <p>Submitted on 6 December 2026. All three are open and waiting for maintainer review. None is merged.</p>
+              <p>
+                Rule changes merged on 7 December 2026 via
+                <a href="https://github.com/actual-software/actual-cli/pull/1078">#1078</a> as
+                <a href="https://github.com/actual-software/actual-cli/commit/e09c106677120819ee21ec4046e2f7265212f474"
+                  ><code>e09c106</code></a
+                >, authorship kept. Permission handling is accepted and landing via
+                <a href="https://github.com/actual-software/actual-plugin/pull/121">#121</a>. New repository checks is
+                open and waiting for maintainer follow-up.
+              </p>
             </section>
           </div>
         </div>
