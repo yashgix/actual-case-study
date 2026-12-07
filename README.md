@@ -1,5 +1,7 @@
 # One agent turn, three fixes
 
+**Live page: https://yashgix.github.io/actual-case-study/**
+
 An interactive page about three contributions to [Actual AI](https://actual.ai)'s plugin and CLI. Each one is a small
 demo that puts the original behavior next to the fix.
 
