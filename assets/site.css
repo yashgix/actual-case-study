@@ -383,6 +383,9 @@ legend {
   color: var(--ink);
   border-color: var(--ink);
 }
+.narrow {
+  display: none;
+}
 .foot {
   margin-top: 1rem;
   padding-top: 0.8rem;
@@ -986,6 +989,19 @@ footer .links {
   }
 }
 @media (max-width: 40rem) {
+  .narrow {
+    display: block;
+  }
+  .demo[data-focus="fixed"] .lane[data-lane="original"] > :not(.lane-h, .result),
+  .demo[data-focus="original"] .lane[data-lane="fixed"] > :not(.lane-h, .result) {
+    display: none;
+  }
+  .lane-h {
+    margin-bottom: 0.4rem;
+  }
+  .result {
+    margin-top: 0.4rem;
+  }
   .brand small {
     display: none;
   }

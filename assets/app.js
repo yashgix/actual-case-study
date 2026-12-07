@@ -227,9 +227,9 @@ function renderK4(viz, form) {
         <li><b>Turn 1</b>3 rules in 1 model call. All pass.</li>
         <li><b>Turn 2</b>Nothing changed. 0 model calls.</li>
         <li><b>Rule 1 reworded</b>Committed: order storage moves to <code>src/storage/</code>.</li>
-        <li class="hit"><b>Turn 3</b>Only rule 1, in 1 model call. Blocked.</li>
+        <li class="hit"><b>Turn 3</b>First check: only rule 1, in 1 model call. Blocked.</li>
       </ol>
-      <p class="after">The agent changed nothing and asked the user what to do, so three more rounds rechecked only rule 1, one call each, until Actual's round limit. On the original build, turn 3 made no model call and ended unchecked.</p>
+      <p class="after">The agent changed nothing and asked the user what to do. Each later stop checked rule 1 again, one rule per call. Turn 3 made 4 model calls in all, blocked 3 times, then Actual stopped blocking at its round limit and named the rule. On the original build, turn 3 made no model call and ended unchecked.</p>
     </div>`;
 
   const steps = [[80, () => $$(".chg", viz).forEach(show)]];
@@ -317,7 +317,10 @@ const picks = tablist($(".turn"), (tab) => {
 
 for (const id of Object.keys(RENDER)) {
   const demo = $(`#demo-${id}`);
-  $("form", demo).addEventListener("change", () => run(id));
+  $("form", demo).addEventListener("change", (e) => {
+    if (e.target.name.endsWith("-focus")) demo.dataset.focus = e.target.value;
+    else run(id);
+  });
   $("form", demo).addEventListener("submit", (e) => e.preventDefault());
   $(".replay", demo).addEventListener("click", () => run(id));
 }
