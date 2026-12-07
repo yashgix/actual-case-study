@@ -255,7 +255,7 @@ function spoken(el) {
 
 function announce(demo) {
   const lanes = $$(".lane", $(".viz", demo)).filter((l) => $(".result, .pair", l));
-  $(".live", demo).textContent = lanes
+  $(".announce", demo).textContent = lanes
     .map((l) => `${$(".lane-h", l).firstChild.textContent.trim()}: ${spoken($(".result, .pair", l))}`)
     .join(" ");
 }

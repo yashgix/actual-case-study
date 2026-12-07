@@ -65,17 +65,17 @@
             <button role="tab" id="pick-k1" aria-controls="demo-k1" aria-selected="true">
               <span class="step">01 · Changes collected</span>
               <span class="name">New repository checks</span>
-              <span class="repo">actual-cli #1075 · open</span>
+              <span class="repo">actual-cli #1075 · <span class="pr-state open">open</span></span>
             </button>
             <button role="tab" id="pick-k4" aria-controls="demo-k4" aria-selected="false" tabindex="-1">
               <span class="step">02 · Rules checked</span>
               <span class="name">Rule changes</span>
-              <span class="repo">actual-cli #1076 · merged</span>
+              <span class="repo">actual-cli #1076 · <span class="pr-state merged">merged</span></span>
             </button>
             <button role="tab" id="pick-p1" aria-controls="demo-p1" aria-selected="false" tabindex="-1">
               <span class="step">03 · Agent reports its ADRs</span>
               <span class="name">Permission handling</span>
-              <span class="repo">actual-plugin #119 · accepted</span>
+              <span class="repo">actual-plugin #119 · <span class="pr-state accepted">accepted</span></span>
             </button>
           </div>
 
@@ -91,7 +91,7 @@
               </div>
               <div class="pr-box">
                 <a class="pr" href="https://github.com/actual-software/actual-cli/pull/1075">actual-cli #1075 ↗</a>
-                <p class="status"><span class="st open">Open</span> · awaiting maintainer follow-up</p>
+                <p class="status"><span class="pr-state open">Open</span> · awaiting maintainer follow-up</p>
               </div>
             </header>
             <form class="controls" aria-label="Scenario">
@@ -119,7 +119,7 @@
               <button class="replay" type="button">Replay</button>
             </form>
             <div class="viz" data-viz="k1"></div>
-            <p class="live" aria-live="polite"></p>
+            <p class="announce" aria-live="polite"></p>
             <p class="foot">
               <span class="sim">Simulation of verified behavior</span> Matches 13 before and after scenarios on the real
               CLI and plugin hooks with a stand-in judge, and live Claude Code sessions.
@@ -139,7 +139,7 @@
               <div class="pr-box">
                 <a class="pr" href="https://github.com/actual-software/actual-cli/pull/1076">actual-cli #1076 ↗</a>
                 <p class="status">
-                  <span class="st merged">Merged</span> via
+                  <span class="pr-state merged">Merged</span> via
                   <a href="https://github.com/actual-software/actual-cli/pull/1078">#1078</a> as
                   <a
                     href="https://github.com/actual-software/actual-cli/commit/e09c106677120819ee21ec4046e2f7265212f474"
@@ -161,7 +161,7 @@
               <button class="replay" type="button">Replay</button>
             </form>
             <div class="viz" data-viz="k4"></div>
-            <p class="live" aria-live="polite"></p>
+            <p class="announce" aria-live="polite"></p>
             <p class="foot">
               <span class="sim">Simulation of verified behavior</span> The live run above is a recorded Claude Code
               session with the real judge.
@@ -181,7 +181,7 @@
               <div class="pr-box">
                 <a class="pr" href="https://github.com/actual-software/actual-plugin/pull/119">actual-plugin #119 ↗</a>
                 <p class="status">
-                  <span class="st accepted">Accepted</span> · landing via
+                  <span class="pr-state accepted">Accepted</span> · landing via
                   <a href="https://github.com/actual-software/actual-plugin/pull/121">#121</a>
                 </p>
               </div>
@@ -213,7 +213,7 @@
               <button class="replay" type="button">Replay</button>
             </form>
             <div class="viz" data-viz="p1"></div>
-            <p class="live" aria-live="polite"></p>
+            <p class="announce" aria-live="polite"></p>
             <p class="foot">
               <span class="sim">Simulation of verified behavior</span> Each path's decision matches the real hooks. Live
               Claude Code sessions showed the prompt and the denial before the fix, and a recorded answer after.
